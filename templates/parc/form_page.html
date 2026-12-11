@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }} - Gestion de Parc Informatique</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: #111827; color: #f9fafb; }
+    .box { max-width: 680px; margin: 0 auto; background: #1f2937; padding: 1.75rem; border-radius: 10px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    a.back { color: #93c5fd; text-decoration: none; font-weight: bold; }
+    .field { margin-bottom: 1rem; }
+    label { display: block; margin-bottom: 0.35rem; font-weight: bold; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #374151; background: #111827; color: #f9fafb; }
+    input[type="checkbox"] { width: auto; }
+    button { background: #2563eb; color: #fff; border: none; padding: 0.65rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .errorlist { color: #fca5a5; margin: 0.25rem 0 0; padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top">
+      <h1>{{ page_title }}</h1>
+      <a class="back" href="/">← Retour au tableau de bord</a>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          {% if field.field.widget.input_type == "checkbox" %}
+            <label>{{ field }} {{ field.label }}</label>
+          {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+          {% endif %}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit">{{ submit_label }}</button>
+    </form>
+  </div>
+</body>
+</html>

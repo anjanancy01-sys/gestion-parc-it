@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion de Parc Informatique - Tableau de bord</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: #111827; color: #f9fafb; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    a.btn { background: #2563eb; color: #fff; padding: 0.55rem 0.95rem; border-radius: 6px; text-decoration: none; font-weight: bold; }
+    a.btn-secondary { background: #374151; }
+    a.btn-export { background: #059669; color: #fff; padding: 0.55rem 0.9rem; border-radius: 6px; text-decoration: none; font-weight: bold; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .card { background: #1f2937; padding: 1rem; border-radius: 8px; }
+    .card-wifi { border-left: 4px solid #10b981; }
+    .num { font-size: 1.8rem; font-weight: bold; margin-top: 0.4rem; }
+    .sub { font-size: 0.85rem; color: #9ca3af; margin-top: 0.2rem; }
+    form.filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; align-items: center; }
+    input, select, button { padding: 0.55rem 0.8rem; border-radius: 6px; border: 1px solid #374151; background: #1f2937; color: #f9fafb; }
+    button { background: #2563eb; border: none; cursor: pointer; font-weight: bold; }
+    button.btn-sm { padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+    button.btn-resolve { background: #059669; }
+    button.btn-close { background: #d97706; }
+    a.reset { padding: 0.55rem 0.8rem; color: #9ca3af; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; background: #1f2937; border-radius: 8px; overflow: hidden; margin-bottom: 2rem; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #374151; }
+    th { background: #1e3a8a; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+    form.inline { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>Gestion de Parc Informatique</h1>
+    <div class="actions">
+      <a class="btn" href="/equipements/ajouter/">+ Nouvel équipement</a>
+      <a class="btn" href="/affectations/ajouter/">+ Nouvelle affectation</a>
+      <a class="btn" href="/maintenance/ajouter/">+ Nouveau ticket</a>
+            <a class="btn btn-secondary" href="/admin/">Administration</a>
+      <form method="post" action="/deconnexion/" class="inline">
+        {% csrf_token %}
+        <button type="submit" style="background:#dc2626; padding:0.55rem 0.9rem;">Déconnexion ({{ request.user.username }})</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div>Total équipements</div><div class="num">{{ total_assets }}</div></div>
+    <div class="card"><div>Disponibles</div><div class="num">{{ available_assets }}</div></div>
+    <div class="card"><div>Affectés</div><div class="num">{{ assigned_assets }}</div></div>
+    <div class="card"><div>En maintenance</div><div class="num">{{ maintenance_assets }}</div></div>
+    <div class="card"><div>Tickets ouverts</div><div class="num">{{ open_tickets_count }}</div></div>
+    <div class="card card-wifi">
+      <div>Wi-Fi actifs</div>
+      <div class="num">{{ active_wifi_count }} / {{ wifi_total_count }}</div>
+      <div class="sub">Bornes Wi-Fi en service</div>
+    </div>
+  </div>
+
+  <h2>État des points d'accès Wi-Fi & Réseau</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Tag</th>
+        <th>Nom</th>
+        <th>SSID Wi-Fi</th>
+        <th>Emplacement</th>
+        <th>Adresse IP</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for wifi in wifi_assets %}
+      <tr>
+        <td>{{ wifi.asset_tag }}</td>
+        <td>{{ wifi.name }}</td>
+        <td>{{ wifi.wifi_ssid|default:"-" }}</td>
+        <td>{{ wifi.location|default:"-" }}</td>
+        <td>{{ wifi.ip_address|default:"-" }}</td>
+        <td>{{ wifi.get_status_display }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">Aucun équipement Wi-Fi enregistré. Cliquez sur « + Nouvel équipement » (catégorie Wi-Fi / Réseau) pour en ajouter.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Inventaire des équipements</h2>
+  <form method="get" class="filters">
+    <input type="text" name="q" value="{{ query }}" placeholder="Rechercher (tag, nom, marque, emplacement, SSID)..." />
+    <select name="category">
+      <option value="">Toutes les catégories</option>
+      {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if category_filter == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="status">
+      <option value="">Tous les statuts</option>
+      {% for code, label in status_choices %}
+        <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Filtrer</button>
+    <a class="reset" href="/">Réinitialiser</a>
+    <a class="btn-export" href="/equipements/export-csv/?q={{ query|urlencode }}&category={{ category_filter|urlencode }}&status={{ status_filter|urlencode }}">Exporter CSV</a>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tag</th>
+        <th>Nom</th>
+        <th>Marque</th>
+        <th>Catégorie</th>
+        <th>Emplacement</th>
+        <th>Statut</th>
+        <th>N° Série</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for asset in assets %}
+      <tr>
+        <td>{{ asset.asset_tag }}</td>
+        <td>{{ asset.name }}</td>
+        <td>{{ asset.brand|default:"-" }}</td>
+        <td>{{ asset.category.name }}</td>
+        <td>{{ asset.location|default:"-" }}</td>
+        <td>{{ asset.get_status_display }}</td>
+        <td>{{ asset.serial_number }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7">Aucun équipement trouvé.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div>
+      <h2>Affectations actives</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Équipement</th>
+            <th>Utilisateur</th>
+            <th>Date d'affectation</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in active_assignments %}
+          <tr>
+            <td>{{ item.asset.asset_tag }} - {{ item.asset.name }}</td>
+            <td>{{ item.employee.user.username }}</td>
+            <td>{{ item.assigned_date }}</td>
+            <td>
+              <form method="post" action="/affectations/{{ item.id }}/cloturer/" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="btn-sm btn-close">Clôturer</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4">Aucune affectation active.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h2>Tickets de maintenance ouverts</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Équipement</th>
+            <th>Titre</th>
+            <th>Priorité</th>
+            <th>Statut</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ticket in open_tickets %}
+          <tr>
+            <td>{{ ticket.asset.asset_tag }}</td>
+            <td>{{ ticket.title }}</td>
+            <td>{{ ticket.get_priority_display }}</td>
+            <td>{{ ticket.get_status_display }}</td>
+            <td>
+              <form method="post" action="/maintenance/{{ ticket.id }}/resoudre/" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="btn-sm btn-resolve">Résoudre</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5">Aucun ticket ouvert.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
+
