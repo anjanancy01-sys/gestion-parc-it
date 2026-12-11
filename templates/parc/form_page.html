@@ -5,16 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page_title }} - Gestion de Parc Informatique</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 2rem; background: #111827; color: #f9fafb; }
-    .box { max-width: 680px; margin: 0 auto; background: #1f2937; padding: 1.75rem; border-radius: 10px; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-    a.back { color: #93c5fd; text-decoration: none; font-weight: bold; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 2rem 1rem;
+      background: #0b1120;
+      color: #f1f5f9;
+    }
+    .box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #111827;
+      border: 1px solid #263248;
+      padding: 1.75rem;
+      border-radius: 12px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #263248;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    a.back { color: #60a5fa; text-decoration: none; font-weight: 600; }
     .field { margin-bottom: 1rem; }
-    label { display: block; margin-bottom: 0.35rem; font-weight: bold; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #374151; background: #111827; color: #f9fafb; }
+    label { display: block; margin-bottom: 0.35rem; font-weight: 600; font-size: 0.9rem; color: #e2e8f0; }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #263248;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-size: 0.92rem;
+    }
     input[type="checkbox"] { width: auto; }
-    button { background: #2563eb; color: #fff; border: none; padding: 0.65rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .errorlist { color: #fca5a5; margin: 0.25rem 0 0; padding-left: 1.2rem; }
+    button {
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    button:hover { background: #2563eb; }
+    .errorlist { color: #fca5a5; margin: 0.3rem 0 0; padding-left: 1.2rem; font-size: 0.85rem; }
   </style>
 </head>
 <body>
