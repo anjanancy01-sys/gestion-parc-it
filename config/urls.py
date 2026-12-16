@@ -5,6 +5,7 @@ from django.urls import path
 from apps.assets.views import (
     asset_create,
     asset_delete,
+    asset_detail,
     asset_update,
     assignment_close,
     assignment_create,
@@ -19,6 +20,7 @@ urlpatterns = [
     path("deconnexion/", auth_views.LogoutView.as_view(next_page="login"), name="logout"),
     path("", dashboard, name="dashboard"),
     path("equipements/ajouter/", asset_create, name="asset_create"),
+    path("equipements/<int:pk>/", asset_detail, name="asset_detail"),
     path("equipements/<int:pk>/modifier/", asset_update, name="asset_update"),
     path("equipements/<int:pk>/supprimer/", asset_delete, name="asset_delete"),
     path("equipements/export-csv/", export_assets_csv, name="export_assets_csv"),

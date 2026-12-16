@@ -83,6 +83,26 @@ def dashboard(request):
 
 
 @login_required
+def asset_detail(request, pk):
+    asset = get_object_or_404(Asset.objects.select_related("category"), pk=pk)
+    assignments = Assignment.objects.select_related("employee", "employee__user").filter(
+        asset=asset
+    ).order_by("-assigned_date", "-id")
+    tickets = MaintenanceTicket.objects.select_related("assigned_to").filter(
+        asset=asset
+    ).order_by("-created_at", "-id")
+    return render(
+        request,
+        "parc/asset_detail.html",
+        {
+            "asset": asset,
+            "assignments": assignments,
+            "tickets": tickets,
+        },
+    )
+
+
+@login_required
 def export_assets_csv(request):
     _, filtered_assets, _, _, _ = _filter_assets(request)
 

@@ -418,7 +418,7 @@
               <tbody>
                 {% for wifi in wifi_assets %}
                 <tr>
-                  <td><strong>{{ wifi.asset_tag }}</strong></td>
+                  <td><a href="/equipements/{{ wifi.id }}/" style="color:#2563eb; font-weight:700; text-decoration:none;">{{ wifi.asset_tag }}</a></td>
                   <td>{{ wifi.name }}</td>
                   <td>{{ wifi.wifi_ssid|default:"-" }}</td>
                   <td>{{ wifi.location|default:"-" }}</td>
@@ -484,7 +484,7 @@
               <tbody>
                 {% for asset in assets %}
                 <tr>
-                  <td><strong>{{ asset.asset_tag }}</strong></td>
+                  <td><a href="/equipements/{{ asset.id }}/" style="color:#2563eb; font-weight:700; text-decoration:none;">{{ asset.asset_tag }}</a></td>
                   <td>{{ asset.name }}</td>
                   <td>{{ asset.category.name }}</td>
                   <td>{{ asset.location|default:"-" }}</td>
@@ -582,3 +582,4 @@
   </div>
 </body>
 </html>
+
