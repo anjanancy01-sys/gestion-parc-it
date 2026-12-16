@@ -6,6 +6,11 @@ from apps.maintenance.models import MaintenanceTicket
 from .models import Asset
 
 
+class AssetChoiceField(forms.ModelChoiceField):
+    def label_from_instance(self, obj):
+        return f"{obj.asset_tag} - {obj.name} ({obj.get_status_display()})"
+
+
 class AssetForm(forms.ModelForm):
     class Meta:
         model = Asset
@@ -24,6 +29,8 @@ class AssetForm(forms.ModelForm):
 
 
 class AssignmentForm(forms.ModelForm):
+    asset = AssetChoiceField(queryset=Asset.objects.all(), label="Équipement")
+
     class Meta:
         model = Assignment
         fields = ["asset", "employee", "assigned_date", "notes"]
@@ -36,7 +43,6 @@ class AssignmentForm(forms.ModelForm):
         if not asset:
             return asset
 
-        # RG-02 & RG-03 : interdire l'affectation d'un équipement en maintenance ou hors service / réformé
         if asset.status == Asset.Status.MAINTENANCE:
             raise forms.ValidationError(
                 "Règle RG-03 : Cet équipement est actuellement en maintenance et ne peut pas être affecté."
@@ -49,7 +55,6 @@ class AssignmentForm(forms.ModelForm):
 
     def save(self, commit=True):
         instance = super().save(commit=False)
-        # RG-05 : clôturer automatiquement toute affectation active précédente sur cet équipement
         active_previous = Assignment.objects.filter(asset=instance.asset, is_active=True)
         if instance.pk:
             active_previous = active_previous.exclude(pk=instance.pk)
