@@ -1,8 +1,9 @@
 ﻿from django import forms
+from django.utils import timezone
 
-from apps.assets.models import Asset
 from apps.assignments.models import Assignment
 from apps.maintenance.models import MaintenanceTicket
+from .models import Asset
 
 
 class AssetForm(forms.ModelForm):
@@ -17,77 +18,54 @@ class AssetForm(forms.ModelForm):
             "category",
             "status",
             "location",
-            "ip_address",
             "wifi_ssid",
-            "purchase_date",
-            "warranty_end",
-            "notes",
+            "ip_address",
         ]
-        labels = {
-            "asset_tag": "Tag de l'équipement",
-            "name": "Nom",
-            "brand": "Marque",
-            "model_name": "Modèle",
-            "serial_number": "Numéro de série",
-            "category": "Catégorie",
-            "status": "Statut",
-            "location": "Emplacement / Salle",
-            "ip_address": "Adresse IP (optionnel)",
-            "wifi_ssid": "SSID Wi-Fi (si borne Wi-Fi)",
-            "purchase_date": "Date d'achat",
-            "warranty_end": "Fin de garantie",
-            "notes": "Notes",
-        }
-        widgets = {
-            "purchase_date": forms.DateInput(attrs={"type": "date"}),
-            "warranty_end": forms.DateInput(attrs={"type": "date"}),
-            "notes": forms.Textarea(attrs={"rows": 3}),
-        }
 
 
 class AssignmentForm(forms.ModelForm):
     class Meta:
         model = Assignment
-        fields = [
-            "asset",
-            "employee",
-            "assigned_date",
-            "returned_date",
-            "is_active",
-            "notes",
-        ]
-        labels = {
-            "asset": "Équipement",
-            "employee": "Employé",
-            "assigned_date": "Date d'affectation",
-            "returned_date": "Date de retour",
-            "is_active": "Affectation active",
-            "notes": "Notes",
-        }
+        fields = ["asset", "employee", "assigned_date", "notes"]
         widgets = {
             "assigned_date": forms.DateInput(attrs={"type": "date"}),
-            "returned_date": forms.DateInput(attrs={"type": "date"}),
-            "notes": forms.Textarea(attrs={"rows": 3}),
         }
+
+    def clean_asset(self):
+        asset = self.cleaned_data.get("asset")
+        if not asset:
+            return asset
+
+        # RG-02 & RG-03 : interdire l'affectation d'un équipement en maintenance ou hors service / réformé
+        if asset.status == Asset.Status.MAINTENANCE:
+            raise forms.ValidationError(
+                "Règle RG-03 : Cet équipement est actuellement en maintenance et ne peut pas être affecté."
+            )
+        if asset.status not in [Asset.Status.AVAILABLE, Asset.Status.ASSIGNED]:
+            raise forms.ValidationError(
+                "Règle RG-02 : Cet équipement est hors service ou réformé et ne peut plus être affecté."
+            )
+        return asset
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        # RG-05 : clôturer automatiquement toute affectation active précédente sur cet équipement
+        active_previous = Assignment.objects.filter(asset=instance.asset, is_active=True)
+        if instance.pk:
+            active_previous = active_previous.exclude(pk=instance.pk)
+        for prev in active_previous:
+            prev.is_active = False
+            if not prev.returned_date:
+                prev.returned_date = instance.assigned_date or timezone.localdate()
+            prev.save()
+
+        instance.is_active = True
+        if commit:
+            instance.save()
+        return instance
 
 
 class MaintenanceTicketForm(forms.ModelForm):
     class Meta:
         model = MaintenanceTicket
-        fields = [
-            "asset",
-            "title",
-            "description",
-            "priority",
-            "status",
-        ]
-        labels = {
-            "asset": "Équipement",
-            "title": "Titre",
-            "description": "Description",
-            "priority": "Priorité",
-            "status": "Statut",
-        }
-        widgets = {
-            "description": forms.Textarea(attrs={"rows": 4}),
-        }
+        fields = ["asset", "title", "description", "priority", "assigned_to"]
