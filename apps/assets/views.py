@@ -1,6 +1,7 @@
 ﻿import csv
 
 from django.contrib.auth.decorators import login_required
+from django.db import IntegrityError
 from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -145,6 +146,50 @@ def asset_create(request):
             "page_title": "Nouvel équipement",
             "submit_label": "Enregistrer l'équipement",
             "form": form,
+        },
+    )
+
+
+@login_required
+def asset_update(request, pk):
+    asset = get_object_or_404(Asset, pk=pk)
+    if request.method == "POST":
+        form = AssetForm(request.POST, instance=asset)
+        if form.is_valid():
+            form.save()
+            return redirect("dashboard")
+    else:
+        form = AssetForm(instance=asset)
+    return render(
+        request,
+        "parc/form_page.html",
+        {
+            "page_title": f"Modifier l'équipement ({asset.asset_tag})",
+            "submit_label": "Mettre à jour l'équipement",
+            "form": form,
+        },
+    )
+
+
+@login_required
+def asset_delete(request, pk):
+    asset = get_object_or_404(Asset, pk=pk)
+    error_message = None
+    if request.method == "POST":
+        try:
+            asset.delete()
+            return redirect("dashboard")
+        except IntegrityError:
+            error_message = (
+                "Impossible de supprimer cet équipement car il est lié à des affectations "
+                "ou des tickets de maintenance. Passez plutôt son statut à « Hors service »."
+            )
+    return render(
+        request,
+        "parc/asset_confirm_delete.html",
+        {
+            "asset": asset,
+            "error_message": error_message,
         },
     )
 

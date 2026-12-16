@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supprimer l'équipement - Gestion de Parc Informatique</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 2rem 1rem;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .box {
+      max-width: 540px;
+      margin: 2rem auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
+      color: #b91c1c;
+    }
+    p {
+      color: #475569;
+      line-height: 1.5;
+    }
+    .asset-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin: 1.1rem 0 1.4rem;
+      font-size: 0.92rem;
+    }
+    .error-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    button.btn-danger {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn-danger:hover {
+      background: #b91c1c;
+    }
+    a.btn-cancel {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Confirmer la suppression</h1>
+    <p>Voulez-vous vraiment supprimer définitivement cet équipement du parc informatique ?</p>
+
+    {% if error_message %}
+      <div class="error-box">{{ error_message }}</div>
+    {% endif %}
+
+    <div class="asset-card">
+      <div><strong>Tag :</strong> {{ asset.asset_tag }}</div>
+      <div><strong>Nom :</strong> {{ asset.name }}</div>
+      <div><strong>Catégorie :</strong> {{ asset.category.name }}</div>
+      <div><strong>N° de série :</strong> {{ asset.serial_number }}</div>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="actions">
+        <button type="submit" class="btn-danger">Oui, supprimer</button>
+        <a class="btn-cancel" href="/">Annuler</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

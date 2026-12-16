@@ -4,51 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tableau de Bord du Parc Informatique</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sidebar-bg: #ffffff;
-      --page-bg: #f7f8fa;
+      --sidebar-bg: linear-gradient(180deg, #134e4a 0%, #0f766e 55%, #115e59 100%);
+      --sidebar-border: rgba(255, 255, 255, 0.12);
+      --page-bg: #f1f5f9;
       --card-bg: #ffffff;
-      --text-main: #111827;
-      --text-muted: #6b7280;
-      --text-light: #9ca3af;
-      --border: #eceef2;
-      --green-dark: #134e32;
-      --green-primary: #1a6b44;
-      --green-mid: #238656;
-      --green-soft: #ecfdf5;
-      --green-border: #d1fae5;
-      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.03);
-      --shadow-card: 0 10px 28px -6px rgba(17, 24, 39, 0.05), 0 4px 12px -4px rgba(17, 24, 39, 0.02);
-      --shadow-card-hover: 0 16px 34px -6px rgba(17, 24, 39, 0.08), 0 6px 16px -4px rgba(17, 24, 39, 0.03);
-      --shadow-green: 0 14px 30px -6px rgba(26, 107, 68, 0.28);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --green-banner: #15803d;
+      --green-banner-2: #166534;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      font-family: "Segoe UI", Arial, sans-serif;
       background: var(--page-bg);
       color: var(--text-main);
-      -webkit-font-smoothing: antialiased;
     }
 
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
+    .app-shell { display: flex; min-height: 100vh; }
 
-    /* Sidebar gauche style Donezo */
     .sidebar {
-      width: 260px;
+      width: 245px;
       flex-shrink: 0;
       background: var(--sidebar-bg);
-      border-right: 1px solid var(--border);
-      padding: 1.5rem 1.15rem;
+      color: #f8fafc;
+      padding: 1.25rem 0.9rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -56,140 +41,82 @@
       top: 0;
       height: 100vh;
       overflow-y: auto;
-      box-shadow: 4px 0 24px rgba(17, 24, 39, 0.02);
-      z-index: 10;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.25rem 0.5rem 1.35rem;
-      margin-bottom: 0.5rem;
+      gap: 0.7rem;
+      padding: 0.25rem 0.5rem 1.25rem;
+      border-bottom: 1px solid var(--sidebar-border);
+      margin-bottom: 1rem;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-dark) 100%);
-      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(26, 107, 68, 0.22);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .brand-tag {
-      background: var(--green-soft);
-      color: var(--green-primary);
-      border: 1px solid var(--green-border);
-      font-size: 0.65rem;
       font-weight: 700;
-      padding: 0.12rem 0.45rem;
-      border-radius: 999px;
+      font-size: 1rem;
     }
 
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
+    .brand-title { font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
+    .brand-tag {
+      display: inline-block;
+      margin-top: 0.2rem;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 5px;
     }
+    .brand-sub { font-size: 0.72rem; color: rgba(248, 250, 252, 0.75); margin-top: 0.2rem; }
 
     .nav-group-label {
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-light);
-      padding: 1.1rem 0.75rem 0.45rem;
+      color: rgba(248, 250, 252, 0.65);
+      padding: 0.85rem 0.65rem 0.35rem;
     }
 
     .nav-link {
-      position: relative;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.68rem 0.85rem;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
       margin-bottom: 0.2rem;
-      border-radius: 12px;
-      color: var(--text-muted);
+      border-radius: 8px;
+      color: rgba(248, 250, 252, 0.9);
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 500;
-      transition: all 0.18s ease;
     }
 
-    .nav-link svg {
-      width: 18px;
-      height: 18px;
-      color: var(--text-light);
-      transition: color 0.18s ease;
-      flex-shrink: 0;
-    }
-
-    .nav-link:hover {
-      background: #f3f4f6;
-      color: var(--text-main);
-    }
-
-    .nav-link:hover svg {
-      color: var(--green-primary);
-    }
-
+    .nav-link:hover { background: rgba(255, 255, 255, 0.12); }
     .nav-link.active {
-      background: transparent;
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    .nav-link.active::before {
-      content: "";
-      position: absolute;
-      left: -1.15rem;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 5px;
-      height: 26px;
-      background: var(--green-primary);
-      border-radius: 0 6px 6px 0;
-    }
-
-    .nav-link.active svg {
-      color: var(--green-primary);
+      background: linear-gradient(90deg, #b91c1c 0%, #991b1b 100%);
+      color: #fff;
+      font-weight: 600;
     }
 
     .sidebar-footer {
       padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      border-top: 1px solid var(--sidebar-border);
     }
 
-    /* Main area */
-    .main-area {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
     .top-strip {
-      background: rgba(247, 248, 250, 0.85);
-      backdrop-filter: blur(10px);
-      padding: 1rem 1.75rem;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -197,374 +124,162 @@
       gap: 0.75rem;
     }
 
-    .top-strip-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      box-shadow: var(--shadow-sm);
-    }
+    .top-strip-left { font-size: 0.85rem; font-weight: 600; }
+    .top-strip-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-    .top-strip-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
+    .content { padding: 1.35rem 1.5rem 2.5rem; max-width: 1320px; width: 100%; }
 
-    .content {
-      padding: 0.5rem 1.75rem 2.75rem;
-      max-width: 1380px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    /* En-tête épuré façon Donezo */
     .hero-banner {
-      background: transparent;
-      padding: 0.5rem 0 1.35rem;
-      margin-bottom: 0.25rem;
+      background: linear-gradient(120deg, var(--green-banner) 0%, var(--green-banner-2) 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 1.25rem;
     }
 
-    .hero-banner h1 {
-      margin: 0;
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
-    }
+    .hero-banner h1 { margin: 0; font-size: 1.6rem; font-weight: 700; }
+    .hero-banner p { margin: 0.3rem 0 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.88); }
 
-    .hero-banner p {
-      margin: 0.35rem 0 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* Cartes KPI */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 1.15rem;
-      margin-bottom: 1.35rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
     }
 
     .kpi-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.35rem 1.45rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .kpi-header {
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.65rem;
     }
 
-    .kpi-label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .kpi-value {
-      font-size: 2.25rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-      line-height: 1.1;
-    }
-
-    .kpi-sub {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--green-primary);
-      margin-top: 0.65rem;
-    }
+    .kpi-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+    .kpi-value { font-size: 1.85rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem; }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }
 
     .kpi-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-main);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #2563eb;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
+      font-size: 1.1rem;
+      font-weight: 700;
     }
 
-    /* Première carte KPI mise en avant (Dégradé vert forêt) */
-    .kpi-card:first-child {
-      background: linear-gradient(145deg, #1b7348 0%, #11472c 100%);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: var(--shadow-green);
-    }
-
-    .kpi-card:first-child .kpi-label {
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .kpi-card:first-child .kpi-value {
-      color: #ffffff;
-    }
-
-    .kpi-card:first-child .kpi-icon {
-      background: #ffffff;
-      border-color: transparent;
-      color: var(--green-dark);
-    }
-
-    /* Panneaux & Cartes */
     .panel {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.5rem 1.65rem;
-      margin-bottom: 1.35rem;
-      box-shadow: var(--shadow-card);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
     }
 
     .panel-title {
-      margin: 0 0 1.15rem;
-      font-size: 1.08rem;
+      margin: 0;
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
 
-    .panel-title svg {
-      color: var(--green-primary);
-    }
+    .dot-red { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; display: inline-block; }
 
-    .dot-red {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--green-primary);
-      box-shadow: 0 0 0 4px var(--green-soft);
-      display: inline-block;
-    }
-
-    .donut-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0.5rem 0 0.25rem;
-    }
+    .donut-box { display: flex; flex-direction: column; align-items: center; padding: 0.5rem 0 0.25rem; }
 
     .legend-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 1.35rem;
-      margin-top: 1.1rem;
-      font-size: 0.82rem;
-      font-weight: 500;
+      gap: 1.1rem;
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .swatch { width: 16px; height: 8px; border-radius: 3px; display: inline-block; }
 
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    /* Boutons pilules style Donezo */
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.58rem 1.15rem;
-      border-radius: 999px;
-      font-family: inherit;
+      gap: 0.35rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
       font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-dark) 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(26, 107, 68, 0.22);
-    }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(26, 107, 68, 0.3);
-    }
-
-    .btn-blue {
-      background: #ffffff;
-      color: var(--text-main);
-      border-color: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn-blue:hover {
-      background: #f9fafb;
-      border-color: #d1d5db;
-    }
-
-    .btn-light {
-      background: #ffffff;
-      color: var(--text-main);
-      border-color: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn-light:hover {
-      background: #f9fafb;
-      border-color: #d1d5db;
-    }
-
-    .btn-export {
-      background: var(--green-soft);
-      color: var(--green-primary);
-      border-color: var(--green-border);
-    }
-    .btn-export:hover {
-      background: #d1fae5;
-    }
+    .btn-primary { background: #15803d; color: #fff; }
+    .btn-primary:hover { background: #166534; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-blue:hover { background: #1d4ed8; }
+    .btn-light { background: #f8fafc; color: var(--text-main); border-color: var(--border); }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-export { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .btn-danger-soft { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
 
     .btn-logout {
       width: 100%;
       justify-content: center;
-      background: #fef2f2;
-      color: #dc2626;
-      border-color: #fee2e2;
-    }
-    .btn-logout:hover {
-      background: #fee2e2;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fecaca;
+      border-color: rgba(254, 202, 202, 0.3);
     }
 
-    .btn-sm { padding: 0.36rem 0.8rem; font-size: 0.78rem; }
+    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
     .btn-close-item { background: #fef3c7; color: #92400e; border-color: #fde68a; }
-    .btn-close-item:hover { background: #fde68a; }
-    .btn-resolve-item { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
-    .btn-resolve-item:hover { background: #bbf7d0; }
+    .btn-resolve-item { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
 
-    /* Filtres & tableaux */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 1.15rem;
-      align-items: center;
-    }
-
+    .filters { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1rem; align-items: center; }
     .filters input, .filters select {
-      padding: 0.6rem 1rem;
+      padding: 0.5rem 0.75rem;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      background: #f9fafb;
+      border-radius: 8px;
+      background: #fff;
       color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.85rem;
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .filters input:focus, .filters select:focus {
-      background: #ffffff;
-      border-color: var(--green-primary);
-    }
-
-    .filters input { flex: 1 1 220px; }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
       font-size: 0.86rem;
-      background: #ffffff;
     }
+    .filters input { flex: 1 1 200px; }
 
-    th, td {
-      padding: 0.8rem 1rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      background: #f9fafb;
-      color: var(--text-muted);
-      font-size: 0.73rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    tbody tr:hover {
-      background: #fafbfc;
-    }
-
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #fff; }
+    th, td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: #f8fafc; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
     tr:last-child td { border-bottom: none; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
-    .b-ok { background: #dcfce7; color: #15803d; }
-    .b-info { background: #e0f2fe; color: #0369a1; }
-    .b-warn { background: #fef3c7; color: #b45309; }
-    .b-muted { background: #f3f4f6; color: #4b5563; }
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-info { background: #dbeafe; color: #1e40af; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-muted { background: #e2e8f0; color: #334155; }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.35rem;
-    }
-
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
     .inline-form { display: inline; }
 
     @media (max-width: 900px) {
       .app-shell { flex-direction: column; }
-      .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
-      .nav-link.active::before { display: none; }
+      .sidebar { width: 100%; height: auto; position: static; }
     }
   </style>
 </head>
@@ -573,13 +288,7 @@
     <aside class="sidebar">
       <div>
         <div class="brand">
-          <div class="brand-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
-          </div>
+          <div class="brand-icon">IT</div>
           <div>
             <div class="brand-title">ParcIT <span class="brand-tag">PostgreSQL</span></div>
             <div class="brand-sub">Gestion de Parc IT</div>
@@ -587,133 +296,36 @@
         </div>
 
         <div class="nav-group-label">Pilotage</div>
-        <a class="nav-link active" href="#tableau-de-bord">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          </svg>
-          Tableau de bord
-        </a>
+        <a class="nav-link active" href="#tableau-de-bord">Tableau de bord</a>
 
         <div class="nav-group-label">Exploitation Parc</div>
-        <a class="nav-link" href="#equipements">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-            <rect x="9" y="9" width="6" height="6"></rect>
-            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-          </svg>
-          Équipements
-        </a>
-        <a class="nav-link" href="#wifi">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-            <line x1="12" y1="20" x2="12.01" y2="20"></line>
-          </svg>
-          Wi-Fi &amp; Réseau
-        </a>
-        <a class="nav-link" href="#affectations">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-          Affectations &amp; Flux
-        </a>
-        <a class="nav-link" href="#incidents">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-          </svg>
-          Incidents &amp; Support
-        </a>
+        <a class="nav-link" href="#equipements">Équipements</a>
+        <a class="nav-link" href="#wifi">Wi-Fi &amp; Réseau</a>
+        <a class="nav-link" href="#affectations">Affectations &amp; Flux</a>
+        <a class="nav-link" href="#incidents">Incidents &amp; Support</a>
 
         <div class="nav-group-label">Référentiels</div>
-        <a class="nav-link" href="/equipements/ajouter/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="16"></line>
-            <line x1="8" y1="12" x2="16" y2="12"></line>
-          </svg>
-          Nouvel équipement
-        </a>
-        <a class="nav-link" href="/affectations/ajouter/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="8.5" cy="7" r="4"></circle>
-            <line x1="20" y1="8" x2="20" y2="14"></line>
-            <line x1="23" y1="11" x2="17" y2="11"></line>
-          </svg>
-          Nouvelle affectation
-        </a>
-        <a class="nav-link" href="/maintenance/ajouter/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="12" y1="18" x2="12" y2="12"></line>
-            <line x1="9" y1="15" x2="15" y2="15"></line>
-          </svg>
-          Nouveau ticket
-        </a>
-        <a class="nav-link" href="/admin/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-          Administration
-        </a>
+        <a class="nav-link" href="/equipements/ajouter/">+ Nouvel équipement</a>
+        <a class="nav-link" href="/affectations/ajouter/">+ Nouvelle affectation</a>
+        <a class="nav-link" href="/maintenance/ajouter/">+ Nouveau ticket</a>
+        <a class="nav-link" href="/admin/">Administration</a>
       </div>
 
       <div class="sidebar-footer">
         <form method="post" action="/deconnexion/">
           {% csrf_token %}
-          <button type="submit" class="btn btn-logout">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-              <polyline points="16 17 21 12 16 7"></polyline>
-              <line x1="21" y1="12" x2="9" y2="12"></line>
-            </svg>
-            Déconnexion ({{ request.user.username }})
-          </button>
+          <button type="submit" class="btn btn-logout">Déconnexion ({{ request.user.username }})</button>
         </form>
       </div>
     </aside>
 
     <div class="main-area">
       <div class="top-strip">
-        <div class="top-strip-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6b44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-          </svg>
-          Gestion du Parc Informatique · Base PostgreSQL
-        </div>
+        <div class="top-strip-left">Gestion du Parc Informatique · Base PostgreSQL</div>
         <div class="top-strip-actions">
-          <a class="btn btn-primary" href="/equipements/ajouter/">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            Nouvel équipement
-          </a>
-          <a class="btn btn-blue" href="/affectations/ajouter/">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            Nouvelle affectation
-          </a>
-          <a class="btn btn-light" href="/maintenance/ajouter/">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            Nouveau ticket
-          </a>
+          <a class="btn btn-primary" href="/equipements/ajouter/">+ Nouvel équipement</a>
+          <a class="btn btn-blue" href="/affectations/ajouter/">+ Nouvelle affectation</a>
+          <a class="btn btn-light" href="/maintenance/ajouter/">+ Nouveau ticket</a>
         </div>
       </div>
 
@@ -725,83 +337,60 @@
 
         <section class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-header">
+            <div>
               <div class="kpi-label">Total Équipements</div>
-              <div class="kpi-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </div>
+              <div class="kpi-value">{{ total_assets }}</div>
             </div>
-            <div class="kpi-value">{{ total_assets }}</div>
+            <div class="kpi-icon">PC</div>
           </div>
 
           <div class="kpi-card">
-            <div class="kpi-header">
+            <div>
               <div class="kpi-label">En Service / En Stock</div>
-              <div class="kpi-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </div>
+              <div class="kpi-value">{{ assigned_assets }} / {{ available_assets }}</div>
+              <div class="kpi-sub">Affectés / Disponibles</div>
             </div>
-            <div class="kpi-value">{{ assigned_assets }} / {{ available_assets }}</div>
-            <div class="kpi-sub">Affectés / Disponibles</div>
+            <div class="kpi-icon">OK</div>
           </div>
 
           <div class="kpi-card">
-            <div class="kpi-header">
+            <div>
               <div class="kpi-label">Wi-Fi Actifs</div>
-              <div class="kpi-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </div>
+              <div class="kpi-value">{{ active_wifi_count }} / {{ wifi_total_count }}</div>
+              <div class="kpi-sub">Bornes Wi-Fi en service</div>
             </div>
-            <div class="kpi-value">{{ active_wifi_count }} / {{ wifi_total_count }}</div>
-            <div class="kpi-sub">Bornes Wi-Fi en service</div>
+            <div class="kpi-icon">WF</div>
           </div>
 
           <div class="kpi-card">
-            <div class="kpi-header">
+            <div>
               <div class="kpi-label">Tickets Ouverts</div>
-              <div class="kpi-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </div>
+              <div class="kpi-value">{{ open_tickets_count }}</div>
+              <div class="kpi-sub">Maintenance : {{ maintenance_assets }}</div>
             </div>
-            <div class="kpi-value">{{ open_tickets_count }}</div>
-            <div class="kpi-sub">Maintenance : {{ maintenance_assets }}</div>
+            <div class="kpi-icon">TK</div>
           </div>
         </section>
 
         <section class="panel">
           <h2 class="panel-title"><span class="dot-red"></span> Répartition par État Opérationnel</h2>
           <div class="donut-box">
-            <svg width="220" height="220" viewBox="0 0 210 210" aria-label="Graphique répartition par état">
-              <circle cx="105" cy="105" r="68" fill="none" stroke="#eceef2" stroke-width="32" />
-              <circle cx="105" cy="105" r="68" fill="none" stroke="#1a6b44" stroke-width="32"
-                stroke-linecap="round"
+            <svg width="210" height="210" viewBox="0 0 210 210" aria-label="Graphique répartition par état">
+              <circle cx="105" cy="105" r="68" fill="none" stroke="#e2e8f0" stroke-width="34" />
+              <circle cx="105" cy="105" r="68" fill="none" stroke="#10b981" stroke-width="34"
                 stroke-dasharray="{% widthratio assigned_assets total_assets 427 %} 427"
                 transform="rotate(-90 105 105)" />
-              <circle cx="105" cy="105" r="68" fill="none" stroke="#34d399" stroke-width="32"
-                stroke-linecap="round"
+              <circle cx="105" cy="105" r="68" fill="none" stroke="#3b82f6" stroke-width="34"
                 stroke-dasharray="{% widthratio available_assets total_assets 427 %} 427"
                 stroke-dashoffset="-{% widthratio assigned_assets total_assets 427 %}"
                 transform="rotate(-90 105 105)" />
-              <circle cx="105" cy="105" r="68" fill="none" stroke="#f59e0b" stroke-width="32"
-                stroke-linecap="round"
+              <circle cx="105" cy="105" r="68" fill="none" stroke="#f59e0b" stroke-width="34"
                 stroke-dasharray="{% widthratio maintenance_assets total_assets 427 %} 427"
                 transform="rotate(90 105 105)" />
             </svg>
             <div class="legend-row">
-              <span class="legend-item"><span class="swatch" style="background:#1a6b44;"></span> Affectés ({{ assigned_assets }})</span>
-              <span class="legend-item"><span class="swatch" style="background:#34d399;"></span> Disponibles ({{ available_assets }})</span>
+              <span class="legend-item"><span class="swatch" style="background:#10b981;"></span> Affectés ({{ assigned_assets }})</span>
+              <span class="legend-item"><span class="swatch" style="background:#3b82f6;"></span> Disponibles ({{ available_assets }})</span>
               <span class="legend-item"><span class="swatch" style="background:#f59e0b;"></span> Maintenance ({{ maintenance_assets }})</span>
               <span class="legend-item"><span class="swatch" style="background:#ef4444;"></span> Tickets ouverts ({{ open_tickets_count }})</span>
             </div>
@@ -809,15 +398,10 @@
         </section>
 
         <section class="panel" id="wifi">
-          <h2 class="panel-title">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-              <line x1="12" y1="20" x2="12.01" y2="20"></line>
-            </svg>
-            État des Points d'Accès Wi-Fi &amp; Réseau
-          </h2>
+          <div class="panel-header">
+            <h2 class="panel-title">État des Points d'Accès Wi-Fi &amp; Réseau</h2>
+            <a class="btn btn-primary btn-sm" href="/equipements/ajouter/">+ Ajouter</a>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -828,6 +412,7 @@
                   <th>Emplacement</th>
                   <th>Adresse IP</th>
                   <th>Statut</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -844,9 +429,12 @@
                     {% elif wifi.status == "MAINTENANCE" %}<span class="badge b-warn">{{ wifi.get_status_display }}</span>
                     {% else %}<span class="badge b-muted">{{ wifi.get_status_display }}</span>{% endif %}
                   </td>
+                  <td>
+                    <a class="btn btn-sm btn-light" href="/equipements/{{ wifi.id }}/modifier/">Modifier</a>
+                  </td>
                 </tr>
                 {% empty %}
-                <tr><td colspan="6" style="text-align:center; color:#6b7280; padding:1.25rem;">Aucun équipement Wi-Fi enregistré.</td></tr>
+                <tr><td colspan="7" style="text-align:center; color:#64748b; padding:1.1rem;">Aucun équipement Wi-Fi enregistré.</td></tr>
                 {% endfor %}
               </tbody>
             </table>
@@ -854,23 +442,12 @@
         </section>
 
         <section class="panel" id="equipements">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
-            <h2 class="panel-title" style="margin:0;">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                <rect x="9" y="9" width="6" height="6"></rect>
-                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-              </svg>
-              Inventaire des Équipements
-            </h2>
-            <a class="btn btn-export" href="/equipements/export-csv/?q={{ query|urlencode }}&category={{ category_filter|urlencode }}&status={{ status_filter|urlencode }}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Exporter CSV
-            </a>
+          <div class="panel-header">
+            <h2 class="panel-title">Inventaire des Équipements</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <a class="btn btn-primary btn-sm" href="/equipements/ajouter/">+ Ajouter</a>
+              <a class="btn btn-export btn-sm" href="/equipements/export-csv/?q={{ query|urlencode }}&category={{ category_filter|urlencode }}&status={{ status_filter|urlencode }}">Exporter CSV</a>
+            </div>
           </div>
 
           <form method="get" class="filters">
@@ -887,14 +464,8 @@
                 <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ label }}</option>
               {% endfor %}
             </select>
-            <button type="submit" class="btn btn-primary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              Filtrer
-            </button>
-            <a href="/" style="color:#6b7280; font-size:0.84rem; font-weight:600; text-decoration:none; padding: 0 0.4rem;">Réinitialiser</a>
+            <button type="submit" class="btn btn-blue">Filtrer</button>
+            <a href="/" style="color:#64748b; font-size:0.84rem; text-decoration:none;">Réinitialiser</a>
           </form>
 
           <div class="table-wrap">
@@ -907,6 +478,7 @@
                   <th>Emplacement</th>
                   <th>Statut</th>
                   <th>N° Série</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -923,9 +495,13 @@
                     {% else %}<span class="badge b-muted">{{ asset.get_status_display }}</span>{% endif %}
                   </td>
                   <td>{{ asset.serial_number }}</td>
+                  <td>
+                    <a class="btn btn-sm btn-light" href="/equipements/{{ asset.id }}/modifier/">Modifier</a>
+                    <a class="btn btn-sm btn-danger-soft" href="/equipements/{{ asset.id }}/supprimer/">Supprimer</a>
+                  </td>
                 </tr>
                 {% empty %}
-                <tr><td colspan="6" style="text-align:center; color:#6b7280; padding:1.25rem;">Aucun équipement trouvé.</td></tr>
+                <tr><td colspan="7" style="text-align:center; color:#64748b; padding:1.1rem;">Aucun équipement trouvé.</td></tr>
                 {% endfor %}
               </tbody>
             </table>
@@ -934,15 +510,10 @@
 
         <div class="two-col">
           <section class="panel" id="affectations">
-            <h2 class="panel-title">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-              Affectations Actives
-            </h2>
+            <div class="panel-header">
+              <h2 class="panel-title">Affectations Actives</h2>
+              <a class="btn btn-blue btn-sm" href="/affectations/ajouter/">+ Affecter</a>
+            </div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -965,7 +536,7 @@
                     </td>
                   </tr>
                   {% empty %}
-                  <tr><td colspan="3" style="text-align:center; color:#6b7280; padding:1.25rem;">Aucune affectation active.</td></tr>
+                  <tr><td colspan="3" style="text-align:center; color:#64748b; padding:1.1rem;">Aucune affectation active.</td></tr>
                   {% endfor %}
                 </tbody>
               </table>
@@ -973,14 +544,10 @@
           </section>
 
           <section class="panel" id="incidents">
-            <h2 class="panel-title">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              Incidents &amp; Tickets Ouverts
-            </h2>
+            <div class="panel-header">
+              <h2 class="panel-title">Incidents &amp; Tickets Ouverts</h2>
+              <a class="btn btn-light btn-sm" href="/maintenance/ajouter/">+ Ticket</a>
+            </div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -1003,7 +570,7 @@
                     </td>
                   </tr>
                   {% empty %}
-                  <tr><td colspan="3" style="text-align:center; color:#6b7280; padding:1.25rem;">Aucun ticket ouvert.</td></tr>
+                  <tr><td colspan="3" style="text-align:center; color:#64748b; padding:1.1rem;">Aucun ticket ouvert.</td></tr>
                   {% endfor %}
                 </tbody>
               </table>
